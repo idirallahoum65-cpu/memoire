@@ -1,0 +1,82 @@
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+\markboth{Introduction générale}{Introduction générale}
+\label{chap:introduction}
+%\minitoc
+
+\section*{Contexte}
+
+La recherche scientifique a connu une transformation majeure au cours des dernières décennies, marquée par une augmentation spectaculaire du nombre de publications scientifiques annuelles. Cette expansion rapide de la production scientifique résulte de divers facteurs interconnectés.
+
+\medskip
+D'une part, les avancées technologiques, en particulier l'internet et les bases de données numériques, ont grandement facilité l'accès à l'information, permettant aux chercheurs de publier et de partager leurs travaux à une échelle mondiale. Les plateformes de publication en ligne, les revues en accès libre, et les archives numériques ont démocratisé l'accès aux connaissances, permettant une diffusion rapide et étendue des résultats de recherche. Il existe aujourd'hui de nombreuses plateformes de publication d'articles scientifiques, offrant aux chercheurs divers moyens de diffuser leurs travaux.
+\medskip
+D'autre part, la pression accrue exercée sur les chercheurs pour publier, souvent résumée par l'expression "publish or perish" (publier ou périr), a conduit à une intensification de la production scientifique. Cette pression est alimentée par la concurrence pour les financements, les promotions académiques, et la reconnaissance professionnelle, où le nombre de publications et leur impact sont devenus des critères essentiels de réussite.
+
+
+\medskip
+
+\section*{Problématique}
+
+L'abondance d'informations scientifiques disponibles en ligne pose des défis considérables pour les chercheurs. Ils doivent désormais filtrer et gérer un volume colossal de données pour en extraire les informations les plus pertinentes. Rester à jour avec les dernières avancées dans leurs domaines respectifs devient de plus en plus complexe et chronophage. L'analyse critique et la synthèse de cette immense quantité d'informations nécessitent non seulement du temps, mais aussi des compétences en gestion de l'information et en analyse de données.
+
+Dans ce contexte, il devient crucial de développer des systèmes automatisés de collecte de données, tels que le web scraping, pour extraire efficacement des articles scientifiques de multiples sources en ligne. Toutefois, la mise en œuvre d'un scraping à grande échelle pose un défi supplémentaire : éviter la détection et les blocages par les sites cibles. Les plateformes en ligne disposent souvent de mécanismes sophistiqués pour détecter et contrer les activités de scraping, rendant l'utilisation de technologies avancées, comme les proxys, indispensable. Les proxys jouent un rôle clé en permettant de répartir les requêtes sur différentes adresses IP, réduisant ainsi les risques de détection et garantissant une collecte de données à grande échelle plus efficace et plus discrète.
+
+Ainsi, le développement d'un système de scraping basé sur les proxys qui peut opérer à grande échelle tout en évitant les détections est essentiel pour permettre aux chercheurs d'accéder aux informations nécessaires sans entraves.
+
+\medskip
+
+
+\section*{Objectifs}
+
+L'objectif principal de ce projet est de développer un système robuste et efficace pour la collecte, la gestion, et l'exploitation d'articles scientifiques issus de diverses sources en ligne. Pour atteindre cet objectif global, plusieurs sous-objectifs spécifiques ont été identifiés :
+
+\medskip
+
+\textbf{Établissement d'un système de web scraping avancé} : Mettre en place un système de web scraping capable d'extraire automatiquement des articles scientifiques à partir de multiples sources, telles que des plateformes de revues scientifiques, des archives ouvertes, et des bases de données académiques. Ce système devra être conçu pour contourner les mécanismes de détection et de blocage en utilisant des technologies de proxy avancées. L'utilisation de proxys permettra de distribuer les requêtes à travers différentes adresses IP, minimisant ainsi le risque de blocage ou de restriction d'accès par les sites cibles.
+
+\medskip
+
+\textbf{Collecte et structuration des articles scientifiques} : Après l'extraction, les articles scientifiques seront stockés dans une base de données centralisée. Cette base de données sera structurée pour permettre un stockage efficace des métadonnées associées à chaque article, telles que le titre, les auteurs, le journal, la date de publication, les mots-clés, et les résumés. Le système devra également inclure des mécanismes pour éviter les doublons, assurer la qualité des données collectées, et garantir la mise à jour régulière des articles.
+
+\medskip
+
+\textbf{Mise en place d'un moteur de recherche personnalisé} : Un moteur de recherche sera développé pour permettre aux utilisateurs de parcourir, de rechercher, et de filtrer les articles collectés. Il sera également possible d'appliquer des filtres pour affiner les résultats en fonction de critères spécifiques, et de trier les résultats selon diverses préférences (par exemple, par pertinence ou par date).
+
+\section*{Organisation du mémoire}
+
+Ce mémoire est organisé en cinq chapitres :
+
+\medskip
+
+\textbf{Chapitre 1 : Plateformes de veille scientifique et moteurs de recherche}
+
+Ce chapitre combine l'exploration des plateformes de veille scientifique (comme Google Scholar et ResearchGate) avec l'étude des moteurs de recherche pour les articles scientifiques. Il analyse les fonctionnalités, avantages, et limitations de ces outils, ainsi que les technologies d'indexation et les algorithmes de recherche utilisés. Le chapitre souligne aussi les défis techniques et les opportunités pour améliorer la précision et la pertinence des recherches scientifiques.
+
+\medskip
+
+\textbf{Chapitre 2 : Web scraping}
+
+Ce chapitre se concentre sur la technique de web scraping, un outil essentiel pour la collecte de données dans notre projet. Nous y abordons les principes fondamentaux du web scraping, les technologies utilisées, ainsi que les défis techniques et éthiques liés à l'extraction de données depuis des sources en ligne.
+
+\medskip
+
+\textbf{Chapitre 3 : Proxies}
+
+Dans ce chapitre, nous discutons de l'utilisation des proxies dans le contexte du web scraping. L'accent sera mis sur la nécessité des proxies pour contourner les restrictions d'accès et les mécanismes de détection des sites cibles. Nous détaillerons les différents types de proxies, notamment les proxies mobiles rotatifs, et leur implémentation dans notre système.
+
+\medskip
+
+\textbf{Chapitre 4 : Analyse et Conception du système}
+
+Ce chapitre décrit en détail la conception du système développé dans le cadre de ce projet. Nous y présenterons l'architecture du système, les choix technologiques, ainsi que les raisons derrière ces choix. En outre, cette section abordera l'analyse des besoins, un élément crucial pour comprendre les exigences du système et guider les décisions de conception. Ce chapitre couvrira également la planification du projet et les différentes phases de la conception.
+
+
+\medskip
+
+\textbf{Chapitre 5 : Réalisation du système}
+
+Ce chapitre se concentrera sur la mise en œuvre du système conçu. Nous y décrirons les différentes étapes de développement, les défis rencontrés durant la réalisation, et les solutions apportées. Il inclura également une discussion sur les tests effectués, l'intégration des composants, les ajustements réalisés pour atteindre les objectifs fixés, ainsi qu'une analyse des résultats obtenus.
+
+
+

@@ -1,0 +1,299 @@
+\chapter{Analyse et Conception}
+
+\newpage
+
+\section{Introduction}
+Ce chapitre détaille la conception architecturale du système élaboré pour répondre aux exigences spécifiques de ce projet. Nous y présentons les choix technologiques stratégiques qui sous-tendent l'ensemble de la solution, ainsi qu'une analyse approfondie des besoins qui ont guidé nos décisions. L'architecture proposée, modulaire et évolutive, est conçue pour optimiser la collecte, le traitement, le stockage et la diffusion des articles scientifiques. Chaque composant technologique a été soigneusement sélectionné en fonction de critères rigoureux de performance, de sécurité, de fiabilité et de scalabilité. 
+
+\section{Rappel sur le projet}
+Ce projet vise à développer un système automatisé de collecte de données scientifiques à grande échelle, en utilisant des techniques avancées de web scraping et des proxys pour contourner les mécanismes de détection des sites web. L'objectif est de permettre aux chercheurs d'accéder rapidement et efficacement aux articles scientifiques les plus pertinents, malgré l'augmentation massive des publications en ligne. Le système est conçu pour gérer de manière optimale le volume élevé de données, tout en garantissant la discrétion et la stabilité nécessaires pour une collecte continue.
+
+
+\section{Rappel sur les objectifs}
+
+L'objectif principal de ce projet est de créer un système efficace pour la collecte et la gestion d'articles scientifiques en ligne. Les sous-objectifs incluent :
+
+\begin{enumerate}
+    \item \textbf{Développement d'un système de web scraping avancé} pour extraire des articles scientifiques de diverses sources en ligne, tout en utilisant des proxys pour éviter les blocages.
+    \item \textbf{Structuration et stockage des articles scientifiques} dans une base de données centralisée, avec une gestion des métadonnées et un contrôle de qualité.
+    \item \textbf{Mise en place d'un moteur de recherche personnalisé} pour permettre aux utilisateurs de rechercher et filtrer les articles collectés selon des critères spécifiques.
+\end{enumerate}
+
+\newpage 
+\section{Analyse Fonctionnelle du Système}
+
+L'analyse fonctionnelle constitue une étape cruciale dans le développement d'un système, car elle permet de comprendre en profondeur les besoins et les attentes des utilisateurs finaux. Elle ne se limite pas simplement à identifier les fonctionnalités à implémenter, mais elle vise également à établir une vision claire de l'ensemble des interactions entre les différentes composantes du système et de la manière dont celles-ci répondent aux exigences définies.
+
+Dans ce projet, l'analyse fonctionnelle joue un rôle central en décomposant les besoins complexes en éléments plus simples et gérables, ce qui facilite la conception et la mise en œuvre d'une solution robuste et efficace. Il s'agit d'une démarche qui permet d'assurer que chaque aspect du système est soigneusement réfléchi pour répondre aux objectifs spécifiques du projet.
+
+L'analyse se concentre sur la compréhension des fonctionnalités essentielles qui permettront au système de fonctionner de manière optimale. Elle s'efforce également de cerner les interactions entre les différents composants, garantissant ainsi une intégration harmonieuse et une fluidité dans le traitement des données. Enfin, cette analyse vise à traduire les exigences des utilisateurs en solutions concrètes, en veillant à ce que le système réponde à leurs attentes en termes de performance, d'intuitivité, et d'adaptabilité.
+
+Cette approche analytique est essentielle pour poser les bases solides nécessaires à la conception détaillée du système. Elle garantit que toutes les composantes techniques et fonctionnelles sont alignées avec les objectifs du projet et les besoins des utilisateurs, permettant ainsi de développer une solution complète et bien intégrée.
+
+
+
+\subsection{Acteurs Principaux}
+
+Dans le contexte de ce projet, deux acteurs principaux sont identifiés : l'admin du système et l'utilisateur.
+
+\textbf{Admin du Système}
+
+\textbf{Rôle} : L'admin du système est responsable de la gestion et de la maintenance de l'infrastructure. Ses tâches incluent la configuration des proxies, la supervision des activités de scraping, la gestion des utilisateurs, ainsi que la mise à jour du système pour répondre aux besoins évolutifs.
+
+\textbf{Exigences} : L'admin nécessite une interface d'administration distincte, équipée d'outils pour configurer les paramètres du système, surveiller les performances, et générer des rapports sur l'activité du système. Cette interface est spécifiquement conçue pour répondre aux besoins techniques et de gestion.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images_pfe/UC_admin.png}
+    \caption{Diagramme de cas d'utilisation pour l'admin}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+\textbf{Utilisateur}
+
+\textbf{Rôle} : L'utilisateur est la personne qui utilise le moteur de recherche pour accéder aux articles scientifiques. Il est impliqué dans la recherche, la consultation, et le filtrage des articles pour répondre à ses besoins spécifiques en matière de recherche scientifique.
+
+\textbf{Exigences} : L'utilisateur a besoin d'une interface intuitive et interactive, distincte de celle de l'admin, qui lui permet d'effectuer des recherches, de filtrer les résultats, et de consulter les articles de manière efficace. Cette interface est conçue pour offrir une expérience utilisateur fluide et orientée vers la recherche.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images_pfe/UC_USER.png}
+    \caption{Diagramme de cas d'utilisation pour l'utilisateur}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+\newpage
+\subsection{Spécifications fonctionelles}
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|p{5cm}|p{7cm}|c|}
+        \hline
+        \textbf{Spécification Fonctionnelle} & \textbf{Description et Fonctionnalités} & \textbf{Priorité} \\
+        \hline
+        Collecte Automatisée des Articles Scientifiques & 
+        \begin{itemize}
+            \item Extraction des articles via web scraping.
+            \item Utilisation de proxies pour éviter la détection.
+            \item Planification des tâches de scraping récurrentes.
+        \end{itemize} & Haute \\
+        \hline
+        Gestion des Proxies & 
+        \begin{itemize}
+            \item Intégration de différents types de proxies.
+            \item Rotation automatique des adresses IP.
+            \item Suivi et gestion des performances des proxies.
+        \end{itemize} & Haute \\
+        \hline
+        Stockage Structuré des Articles & 
+        \begin{itemize}
+            \item Enregistrement des métadonnées associées.
+            \item Déduplication des articles.
+            \item Organisation par catégories et domaines.
+        \end{itemize} & Haute \\
+        \hline
+    \end{tabular}
+    \caption{Spécifications fonctionnelles du système (Partie 1).}
+    \label{tab:specifications-fonctionnelles-part1}
+\end{table}
+\FloatBarrier
+\newpage
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|p{5cm}|p{7cm}|c|}
+        \hline
+        \textbf{Spécification Fonctionnelle} & \textbf{Description et Fonctionnalités} & \textbf{Priorité} \\
+        \hline
+        Moteur de Recherche Personnalisé & 
+        \begin{itemize}
+            \item Recherche par mots-clés et critères spécifiques.
+            \item Filtres avancés pour affiner les résultats.
+            \item Tri des résultats par pertinence ou date.
+        \end{itemize} & Moyenne \\
+        \hline
+        Interface Utilisateur Intuitive & 
+        \begin{itemize}
+            \item Interface simple pour une navigation fluide.
+            \item Affichage détaillé des résultats de recherche.
+            \item Option pour sauvegarder les recherches et articles.
+        \end{itemize} & Faible \\
+        \hline
+        Interface d'Administration & 
+        \begin{itemize}
+            \item Configuration des paramètres de scraping.
+            \item Surveillance des activités et performances.
+            \item Gestion des utilisateurs.
+        \end{itemize} & Moyenne \\
+        \hline
+        Scalabilité et Maintenance & 
+        \begin{itemize}
+            \item Mécanisme de mise à jour automatique.
+            \item Outils de diagnostic pour la maintenance.
+            \item Conception évolutive pour gérer l'augmentation de la charge de travail.
+        \end{itemize} & Haute \\
+        \hline
+    \end{tabular}
+    \caption{Spécifications fonctionnelles du système (Partie 2).}
+    \label{tab:specifications-fonctionnelles-part2}
+\end{table}
+\FloatBarrier
+\newpage
+
+\section{Conception}
+
+Dans la conception du système, nous abordons la manière dont les différentes composantes ont été pensées, architecturées et intégrées pour répondre aux objectifs définis. Cette section met l'accent sur la structuration de l'application, les choix technologiques, et les stratégies adoptées pour assurer une performance optimale, une évolutivité et une maintenance aisée.
+
+Pour mieux gérer la complexité du projet et répondre aux exigences spécifiques, nous avons divisé l'application en trois grandes parties distinctes :
+
+\begin{enumerate}
+    \item \textbf{La partie Proxy} : Cette section est dédiée à la gestion des proxies, essentiels pour masquer les activités de scraping et éviter les blocages par les sites cibles. Elle inclut l'intégration de proxies rotatifs, la gestion de leur rotation automatique, ainsi que le suivi de leur performance.
+    \item \textbf{La partie Scraping} : Ici, nous traitons de la collecte automatisée des articles scientifiques via web scraping. Cette partie couvre l'extraction des données à partir de diverses sources en ligne, en utilisant les configurations de proxy définies précédemment pour assurer une collecte efficace et discrète.
+    \item \textbf{La partie Moteur de Recherche} : Cette dernière section se concentre sur la création d'un moteur de recherche personnalisé. Elle englobe l'indexation des articles collectés, la mise en place d'un système de recherche performant, et l'interface utilisateur permettant aux utilisateurs de naviguer et de consulter les articles selon leurs besoins spécifiques.
+\end{enumerate}
+Chaque partie a été conçue pour fonctionner de manière autonome tout en s'intégrant harmonieusement avec les autres, formant ainsi un système robuste et cohérent.
+
+\textcolor{white}{("""quest'opera è completamente originale""")}
+
+\subsection{Gestion des Proxies}
+
+Dans cette section, nous abordons l'utilisation et la gestion des proxies, un élément clé pour garantir le succès des opérations de scraping à grande échelle. Le système de gestion des proxies repose sur un serveur dédié, qui joue un rôle central dans la coordination des connexions aux proxies et le suivi de leur état.
+
+Le serveur est responsable de gérer toutes les connexions aux proxies en temps réel, en s'assurant que chaque proxy est utilisé de manière optimale sans risquer la surcharge ou la détection. Il interagit constamment avec une base de données où sont stockées des informations critiques sur chaque proxy, telles que son état (disponible, occupé, ou hors service), ses caractéristiques, et les détails nécessaires pour établir une connexion.
+
+Cette architecture permet une rotation fluide des adresses IP, en adaptant dynamiquement l'utilisation des proxies en fonction des besoins des scrapers. Grâce à ce système, les scrapers peuvent effectuer leurs opérations sans interruption, tout en minimisant les risques de blocage par les sites cibles. De plus, le serveur permet de maintenir une vue d'ensemble sur la santé du réseau de proxies, facilitant ainsi la gestion proactive des ressources pour assurer une performance optimale.
+
+
+\subsubsection{Choix du Type de Proxy}
+
+Lors de la conception du système de scraping, le choix du type de proxy est crucial pour garantir une performance optimale et une gestion efficace des requêtes. Nous avons considéré plusieurs types de proxies en fonction de leurs avantages et inconvénients, notamment les proxies mobiles, les proxies Tor, et l'utilisation de Google Colab comme proxy.
+
+\paragraph{Proxies Mobiles}
+
+Les proxies mobiles offrent une grande flexibilité et une haute fiabilité, en raison de leur répartition sur un large réseau d'appareils mobiles. Ce type de proxy est particulièrement efficace pour éviter les restrictions et les blocages sur les sites web, car il utilise des adresses IP provenant de réseaux mobiles divers.
+
+\begin{itemize}
+    \item \textbf{Avantages :}
+    \begin{itemize}
+        \item \textbf{Moins de risque de blocage :} Les adresses IP mobiles sont moins susceptibles d'être bloquées, car elles sont associées à des utilisateurs légitimes.
+        \item \textbf{Rotation fréquente :} Les adresses IP changent régulièrement, ce qui réduit les risques de détection.
+    \end{itemize}
+    \item \textbf{Inconvénients :}
+    \begin{itemize}
+        \item \textbf{Coût élevé :} Les proxies mobiles sont souvent plus coûteux que les autres types de proxies.
+        \item \textbf{Déploiement complexe :} Leur gestion nécessite une infrastructure spécialisée pour assurer une rotation efficace et une maintenance continue.
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Proxies Tor}
+
+Les proxies Tor utilisent le réseau Tor pour anonymiser les connexions, en dirigeant le trafic à travers plusieurs nœuds avant d'atteindre sa destination. Ce type de proxy offre un anonymat élevé mais présente certains défis.
+
+\begin{itemize}
+    \item \textbf{Avantages :}
+    \begin{itemize}
+        \item \textbf{Anonymat élevé :} Tor masque l'origine des requêtes, offrant un haut niveau de confidentialité.
+        \item \textbf{Gratuit :} Le réseau Tor est accessible gratuitement.
+    \end{itemize}
+    \item \textbf{Inconvénients :}
+    \begin{itemize}
+        \item \textbf{Performance lente :} Le trafic doit passer par plusieurs nœuds, ce qui peut ralentir considérablement la vitesse de connexion.
+        \item \textbf{Blocages fréquents :} Les adresses IP de Tor sont souvent surveillées et peuvent être bloquées par de nombreux sites web.
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Utilisation de Google Colab comme Proxy}
+
+L'utilisation de Google Colab comme proxy peut être envisagée pour certaines tâches de scraping en raison de ses ressources de calcul gratuites.
+
+\begin{itemize}
+    \item \textbf{Avantages :}
+    \begin{itemize}
+        \item \textbf{Accès gratuit aux ressources :} Google Colab offre des ressources informatiques sans coût, ce qui peut être avantageux pour des tâches ponctuelles.
+        \item \textbf{Facilité d'accès :} Intégration simple avec des scripts Python et des environnements de développement.
+    \end{itemize}
+    \item \textbf{Inconvénients :}
+    \begin{itemize}
+        \item \textbf{Limitations des ressources :} Google Colab impose des limites d'utilisation qui peuvent restreindre l'efficacité pour des tâches de scraping intensives.
+        \item \textbf{Problèmes de confidentialité :} Les connexions via Google Colab ne sont pas anonymisées, et le trafic peut être soumis à des restrictions.
+    \end{itemize}
+\end{itemize}
+
+\subsubsection{Conclusion}
+
+Après avoir évalué les différents types de proxies, nous avons choisi les proxies mobiles comme solution principale. Cette décision a été guidée par leur capacité à offrir une rotation efficace des adresses IP et à minimiser les risques de détection et de blocage. En effet, les proxies mobiles bénéficient de l'utilisation du \textbf{Carrier-Grade NAT (CGNAT)}, une technologie qui permet de partager une adresse IP publique entre plusieurs utilisateurs au sein d'un réseau mobile. Cela rend les adresses IP des proxies mobiles moins susceptibles d'être bloquées, car elles apparaissent comme faisant partie d'un large pool d'adresses dynamiques utilisées par différents appareils.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images_pfe/proxy_mobile_func.png}
+    \caption{Fonctionnement des proxies mobile}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+\textbf{Carrier-Grade NAT (CGNAT)} est un mécanisme par lequel plusieurs appareils utilisent une seule adresse IP publique en interne, tout en ayant des adresses IP privées distinctes. Lorsqu'un appareil envoie une requête à un site web, l'adresse IP publique utilisée est celle du réseau mobile, non pas celle de l'appareil individuel. Cette approche complique la détection et le blocage des adresses IP spécifiques, rendant les proxies mobiles plus robustes face aux mécanismes de filtrage des sites web.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.9\linewidth]{images_pfe/cgnat.png}
+    \caption{Fonctionnement de CGNAT}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+Bien que les proxies mobiles présentent des coûts plus élevés, ils offrent des avantages significatifs en termes de performance et de fiabilité pour notre système de scraping. Les solutions alternatives, telles que les proxies Tor et Google Colab, ont été considérées mais n'ont pas répondu aux exigences spécifiques de notre projet en raison de leurs limitations en matière de performance et de coût.
+
+\subsubsection{Diagramme de Séquence du Scraping}
+
+Le diagramme de séquence du scraping illustre le déroulement des interactions entre les différents composants du système lors d'une opération de scraping. Le \textbf{Scraper Manager} commence par consulter les \textbf{analytics} pour identifier les requêtes sur lesquelles le scraping doit être lancé. Ensuite, il active plusieurs \textbf{scrapers} en parallèle, chacun chargé de traiter des sources spécifiques. Chaque scraper communique avec le \textbf{Proxy Manager} pour obtenir les informations de connexion nécessaires, telles que les adresses des proxies actifs. Le \textbf{Proxy Manager} fournit ces données afin que les scrapers puissent utiliser les proxies de manière efficace pour éviter d'être détectés ou bloqués par les plateformes cibles. Une fois les tâches de scraping terminées, les \textbf{proxies} sont libérés et les \textbf{articles collectés} sont immédiatement stockés dans une base de données centralisée pour une utilisation future, notamment pour l'indexation et la recherche.
+
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/scraper_proxy.png}
+    \caption{Diagramme de séquence du scraping}
+    \label{fig:enter-label}
+\end{figure}
+ \FloatBarrier
+\subsubsection{Diagramme d'État des Proxies}
+
+Le diagramme d'état des proxies illustre les différentes étapes du cycle de vie d'un proxy dans notre système, depuis son ajout jusqu'à son utilisation et sa suppression éventuelle. Ce diagramme est essentiel pour comprendre comment les proxies sont gérés dynamiquement en fonction de leur disponibilité et de leur efficacité. Chaque proxy est suivi de près via une base de données dédiée, où sont stockées des informations telles que son état actuel (actif, inactif, en erreur), les détails de connexion. Cette gestion fine permet d'optimiser le processus de scraping.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/proxy_state.png}
+    \caption{Diagramme d'État des Proxies}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+\subsection{Gestion du Scraping}
+
+La gestion du scraping dans notre système repose sur l'utilisation de plusieurs scripts spécialisés, chacun étant conçu pour une source spécifique d'articles scientifiques. Ces scrapers seront exécutés en parallèle, permettant ainsi d'optimiser la collecte de données en exploitant au mieux les ressources disponibles. Chaque script utilisera une interface dédiée qui gérera les proxies, garantissant que les requêtes sont distribuées de manière à éviter les blocages et les détections.
+
+Une fois les articles collectés, les scrapers inséreront les données directement dans une base de données , où les articles seront stockés de manière structurée pour un accès ultérieur via le moteur de recherche. Ce processus en parallèle non seulement accélère la collecte, mais aussi assure une mise à jour régulière et efficace des articles disponibles dans le système.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/scrapers.png}
+    \caption{Gestion des scrapers}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+\subsection{Moteur de Recherche}
+
+Le moteur de recherche constitue un élément central de notre système, permettant aux utilisateurs d'accéder facilement aux articles scientifiques collectés. Ce moteur communiquera directement avec la base de données des articles, facilitant ainsi la recherche, le filtrage, et la consultation des documents en fonction des critères définis par les utilisateurs.
+
+En plus de ses fonctionnalités principales, le moteur de recherche sera conçu pour collecter et conserver des statistiques d'utilisation. Ces données seront cruciales pour les administrateurs du système, leur permettant d'identifier les tendances, d'améliorer les algorithmes de recherche, et d'optimiser le processus de scraping en fonction des requêtes et des besoins des utilisateurs. Ces informations contribueront à affiner continuellement le système, garantissant ainsi une expérience utilisateur optimale.
+
+\section{Architecture globale}
+
+L'architecture globale de l'application est structurée de manière à intégrer efficacement les différentes composantes du système, garantissant ainsi une communication fluide et une gestion optimisée des ressources.
+
+Au cœur de l'architecture, les proxies jouent un rôle crucial. Ils sont gérés en temps réel via une interface dédiée qui permet leur configuration, leur rotation, et le suivi de leur état. Cette interface assure que les proxies sont toujours disponibles et fonctionnels, minimisant ainsi les risques de détection et de blocage pendant les opérations de scraping.
+
+Les scrapers, qui constituent la deuxième composante majeure de l'architecture, sont des scripts spécialisés pour chaque source d'articles. Ces scrapers fonctionnent en parallèle, exploitant l'interface de gestion des proxies pour masquer leur activité et contourner les restrictions d'accès. Une fois les articles collectés, ils sont stockés dans une base de données centralisée, qui est structurée pour faciliter l'accès et la gestion des données.
+
+Enfin, le moteur de recherche se connecte directement à cette base de données des articles. Il permet aux utilisateurs d'effectuer des recherches, d'affiner les résultats, et de consulter les articles avec une grande efficacité. De plus, le moteur de recherche est conçu pour collecter des statistiques d'utilisation, fournissant des informations précieuses aux administrateurs pour améliorer en continu le système, tant au niveau de la recherche que du scraping.
+
+Cette architecture modulaire et bien organisée garantit non seulement la robustesse du système mais aussi sa capacité à évoluer et à s'adapter aux besoins futurs.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/Architecture_globale.png}
+    \caption{Architecture globale}
+    \label{fig:enter-label}
+\end{figure}

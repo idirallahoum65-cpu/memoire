@@ -1,0 +1,283 @@
+\chapter{Web scraping}
+\clearpage
+\label{chap:Web scraping}
+
+\section{Introduction}
+Le web scraping, ou extraction de données web, est une technique utilisée pour automatiser la collecte d'informations à partir de sites internet. Cette méthode est essentielle pour extraire des données structurées ou non structurées qui sont disponibles en ligne mais qui ne sont pas facilement accessibles sous une forme exploitable.
+
+Dans le contexte de la recherche scientifique, le web scraping joue un rôle crucial en facilitant l'accès à une vaste quantité d'articles, de publications et d'autres sources d'information dispersées sur le web. En automatisant la collecte de données, les chercheurs peuvent obtenir des ensembles de données volumineux et actualisés, ce qui est particulièrement utile pour les analyses longitudinales et les études de tendance.
+
+Ce chapitre explore les principes fondamentaux du web scraping, y compris ses objectifs, les technologies et outils couramment utilisés, et les défis associés à cette pratique. Nous discuterons des aspects techniques tels que la conception de l'architecture de scraping, les stratégies pour surmonter les contre-mesures mises en place par les sites web, et les considérations éthiques et juridiques liées à l'extraction de données. En fin de compte, l'objectif est de fournir une compréhension complète du web scraping, ses applications, et son importance dans le cadre de la collecte et de l'analyse des données scientifiques.
+
+ 
+\section{Introduction au Web Scraping}
+
+
+\subsection{Définition et Objectifs}
+
+
+Le web scraping est une technique d'extraction automatisée de données à partir de sites web. Contrairement à la collecte manuelle, qui est fastidieuse et sujette à des erreurs, le web scraping utilise des scripts et des outils logiciels pour extraire des informations de manière systématique et répétitive.
+
+Les principaux objectifs du web scraping incluent :
+
+\begin{itemize}
+    \item \textbf{Automatisation de la Collecte de Données} : Accélérer le processus de collecte en extrayant des données de manière automatisée.
+    \item \textbf{Accès à des Données Non Structurées} : Convertir des informations présentées sous forme non structurée (par exemple, du texte libre sur une page web) en données structurées qui peuvent être analysées facilement.
+    \item \textbf{Mise à Jour des Données} : Obtenir des ensembles de données actualisés en extrayant régulièrement les informations disponibles en ligne.
+\end{itemize}
+Dans le domaine scientifique, le web scraping permet aux chercheurs de collecter des articles, des publications, des citations, et d'autres ressources de manière efficace, facilitant ainsi la veille scientifique et l'analyse des tendances de recherche.
+
+
+\subsection{Importance du Web Scraping dans la Recherche Scientifique}
+
+Le web scraping joue un rôle essentiel dans la recherche scientifique en offrant plusieurs avantages :
+
+\begin{itemize}
+    \item \textbf{Accès Étendu à l'Information} : Permet aux chercheurs d'accéder à une grande variété de sources d'information, y compris des revues spécialisées, des bases de données, et des archives ouvertes.
+    \item \textbf{Extraction de Données à Grande Échelle} : Facilite la collecte de grandes quantités de données, ce qui est crucial pour les analyses quantitatives et les études de tendance.
+    \item \textbf{Efficacité Améliorée} : Réduit le temps et les efforts nécessaires pour collecter des données, permettant aux chercheurs de se concentrer sur l'analyse et l'interprétation des résultats.
+\end{itemize}
+Le web scraping s'est avéré particulièrement utile pour les projets de recherche nécessitant des ensembles de données volumineux et diversifiés, tels que les études bibliométriques, les analyses de tendances dans les publications scientifiques, et la cartographie des collaborations de recherche. En rendant la collecte de données plus rapide et plus précise, le web scraping contribue à l'efficacité et à l'innovation dans le domaine de la recherche scientifique.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/scientific_scraper.png}
+    \caption{Web scraping des articles scientifiques}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+\section{Principes Fondamentaux du Web Scraping}
+
+
+\subsection{Fonctionnement Général du Web Scraping}
+
+Le web scraping repose sur un processus en plusieurs étapes pour extraire des données d'un site web. Voici les étapes fondamentales :
+
+\begin{enumerate}
+    \item \textbf{Envoi de la Requête HTTP} : Le processus commence par l'envoi d'une requête HTTP au serveur du site web cible. Cette requête demande au serveur de renvoyer le contenu de la page web sous forme de code HTML.
+    \item \textbf{Réception et Parsing du Contenu} : Une fois la requête traitée, le serveur renvoie le contenu de la page web, généralement en HTML. Ce contenu est ensuite analysé (ou "parsé") pour extraire les données pertinentes.
+    \item \textbf{Extraction des Données} : Après le parsing, les données spécifiques sont extraites en ciblant les éléments HTML contenant les informations souhaitées, tels que les titres, les auteurs, ou les résumés d'articles.
+    \item \textbf{Stockage des Données} : Les données extraites sont ensuite stockées dans un format structuré, comme une base de données ou un fichier CSV, pour une utilisation ultérieure.
+    \item \textbf{Gestion des Données Extraites} : Les données collectées peuvent être nettoyées et transformées pour éliminer les doublons, corriger les erreurs, et préparer les ensembles de données pour l'analyse.
+\end{enumerate}
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/web-scraping-diagram.png}
+    \caption{Diagramme simplifié sur le webscraping}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+
+\subsection{Types de Données Ciblées}
+
+Le web scraping peut être utilisé pour extraire divers types de données, en fonction des besoins de la recherche :
+
+\begin{itemize}
+    \item \textbf{Données Textuelles} : Textes d'articles, résumés, descriptions de produits, commentaires.
+    \item \textbf{Données Structurées} : Tables de données, listes, informations tabulaires.
+    \item \textbf{Médias} : Images, vidéos, fichiers audio.
+    \item \textbf{Métadonnées} : Informations supplémentaires sur les articles, tels que les dates de publication, les auteurs, et les mots-clés.
+\end{itemize}
+
+
+
+
+\subsection{Technologies et Outils Utilisés}
+
+Le web scraping utilise une variété de technologies et d'outils pour automatiser le processus d'extraction de données. Voici un aperçu des principales technologies utilisées, y compris les approches basées sur les API et les services en ligne spécialisés :
+
+\begin{itemize}
+    \item \textbf{Langages de Programmation} : Python est largement utilisé pour le web scraping en raison de ses bibliothèques puissantes telles que BeautifulSoup et Scrapy. D'autres langages, tels que R et JavaScript, sont également utilisés en fonction des besoins du projet.
+    \item \textbf{Bibliothèques et Frameworks} :
+    \begin{itemize}
+        \item \textbf{BeautifulSoup} : Une bibliothèque Python pour le parsing de documents HTML et XML. Elle permet de naviguer dans l'arborescence HTML et d'extraire des données en utilisant des sélecteurs CSS ou XPath.
+        \item \textbf{Scrapy} : Un framework Python conçu pour le scraping et le crawling de sites web. Il fournit des outils complets pour gérer les requêtes, le parsing des données, et le stockage.
+        \item \textbf{Selenium} : Un outil qui automatise les interactions avec les navigateurs web, particulièrement utile pour les pages dynamiques nécessitant des interactions utilisateur telles que les clics ou les défilements.
+    \end{itemize}
+    \begin{figure}[hbt!]
+        \centering
+        \includegraphics[width=1\linewidth]{images_pfe/frameworks.jpg}
+        \caption{Frameworks pour le webscraping}
+        \label{fig:enter-label}
+    \end{figure}
+    \item \textbf{Scraping avec les API} : De nombreuses plateformes offrent des interfaces API (Application Programming Interface) qui permettent d'extraire des données de manière plus directe et structurée. Les API offrent plusieurs avantages :
+    \begin{itemize}
+        \item \textbf{Accès Direct aux Données} : Les API fournissent des données dans des formats structurés (JSON, XML), facilitant l'intégration et le traitement.
+        \item \textbf{Moins de Charge sur les Serveurs} : Contrairement au scraping traditionnel, utiliser une API est généralement plus respectueux des serveurs car il n'implique pas de parsing HTML complexe ni d'envoi de multiples requêtes.
+        \item \textbf{Exemples d'API} :
+        \begin{itemize}
+            \item \textbf{Google Scholar API} (non officielle) : Permet d'accéder à des métadonnées bibliographiques et aux citations.
+            \item \textbf{PubMed API (Entrez)} : Fournit des accès aux données bibliographiques de la base de données PubMed.
+            \item \textbf{CrossRef API} : Offre des métadonnées sur les publications académiques et les DOI (Digital Object Identifiers).
+        \end{itemize}
+    \end{itemize}
+    \item \textbf{Outils de Scraping Prêts à l'Emploi} : Des plateformes comme Octoparse et ParseHub offrent des interfaces graphiques conviviales pour configurer des tâches de scraping sans nécessiter de programmation. Ces outils sont idéaux pour les utilisateurs qui cherchent à mettre en place des solutions de scraping rapidement et avec peu de codage.\\
+\textbf{ParseHub} : Permet aux utilisateurs de concevoir des projets de scraping en utilisant une interface visuelle. ParseHub est capable d'extraire des données à partir de sites web complexes et dynamiques, en offrant des options avancées pour gérer les interactions utilisateur et les structures de données variées.
+
+    \item \textbf{Services de Web Scraping en Ligne} : De nombreux services en ligne proposent des solutions complètes pour le web scraping, souvent avec des fonctionnalités avancées et des capacités de gestion des données :
+    \begin{itemize}
+        \item \textbf{Import.io} : Fournit une plateforme en ligne pour extraire des données de sites web, avec des options pour créer des API personnalisées à partir de pages web.
+        \item \textbf{Diffbot} : Utilise des algorithmes d'intelligence artificielle pour extraire des données structurées à partir de pages web et transformer des contenus non structurés en données utilisables.
+        \item \textbf{WebHarvy} : Offre une interface graphique de scraping qui permet aux utilisateurs de définir visuellement les éléments à extraire sans écrire de code.
+        \item \textbf{DataMiner} : Un outil de scraping qui propose des extensions pour navigateurs permettant d'extraire des données directement depuis les pages web et de les exporter dans différents formats.
+    \end{itemize}
+\end{itemize}
+
+\section{Architecture et Processus de Web Scraping}
+
+
+\subsection{Architecture de Web Scraping}
+
+\begin{enumerate}
+    \item \textbf{Collecte des Informations de Cible} :
+    \begin{itemize}
+        \item \textbf{Définition des Objectifs} : Identifier les types de données à extraire et les sources web pertinentes.
+        \item \textbf{Analyse des Sites Web} : Examiner la structure des sites web cibles pour déterminer comment les données sont présentées et organisées.
+    \end{itemize}
+    \item \textbf{Configuration des Agents de Scraping} :
+    \begin{itemize}
+        \item \textbf{Crawlers} : Ces agents naviguent à travers les pages web, en suivant les liens pour découvrir de nouvelles pages contenant des données. Les crawlers sont responsables de la collecte des URLs à partir desquelles les données seront extraites.
+        \item \textbf{Extracteurs} : Utilisés pour extraire les données spécifiques à partir des pages web en utilisant des techniques de parsing. Les extracteurs peuvent être configurés pour identifier des éléments HTML spécifiques comme les balises \texttt{<div>}, \texttt{<span>}, ou \texttt{<table>}.
+    \end{itemize}
+    \item \textbf{Gestion des Requêtes} :
+    \begin{itemize}
+        \item \textbf{Envoi de Requêtes HTTP} : Les requêtes HTTP sont envoyées aux serveurs web pour récupérer les pages HTML. Les requêtes peuvent inclure des paramètres pour simuler des interactions utilisateur ou pour contourner les restrictions d'accès.
+        \item \textbf{Gestion des Réponses} : Les réponses du serveur, contenant le HTML des pages demandées, sont reçues et stockées pour le traitement ultérieur.
+    \end{itemize}
+    \item \textbf{Parsing et Extraction des Données} :
+    \begin{itemize}
+        \item \textbf{Parsing HTML} : Le contenu HTML est analysé pour extraire les données pertinentes. Les bibliothèques comme BeautifulSoup et les expressions régulières sont couramment utilisées pour cette tâche.
+        \item \textbf{Extraction des Données} : Les données extraites sont nettoyées et formatées selon les besoins. Cela peut inclure la conversion de données en formats structurés comme CSV ou JSON.
+    \end{itemize}
+    \item \textbf{Stockage des Données} :
+    \begin{itemize}
+        \item \textbf{Base de Données} : Les données extraites sont stockées dans des bases de données relationnelles ou non relationnelles pour une gestion et une récupération efficaces.
+        \item \textbf{Systèmes de Fichiers} : Alternativement, les données peuvent être stockées dans des fichiers locaux tels que CSV, Excel, ou JSON.
+    \end{itemize}
+    \item \textbf{Respect des Bonnes Pratiques} :
+    \begin{itemize}
+        \item \textbf{Respect des Conditions d’Utilisation} : Assurer que le scraping respecte les termes et conditions des sites web, et éviter de surcharger les serveurs cibles.
+        \item \textbf{Gestion des Identifiants et Sécurité} : Utiliser des techniques pour masquer les identifiants des requêtes et protéger les données sensibles.
+    \end{itemize}
+\end{enumerate}
+
+
+\subsection{Processus de Web Scraping}
+
+\begin{enumerate}
+    \item \textbf{Planification} :
+    \begin{itemize}
+        \item \textbf{Identification des Sources} : Sélectionner les sites web et les pages spécifiques à partir desquels les données seront extraites.
+        \item \textbf{Conception du Plan de Scraping} : Définir la stratégie de scraping, y compris les URLs à visiter, les éléments à extraire, et les méthodes de gestion des données.
+    \end{itemize}
+    \item \textbf{Développement du Scraper} :
+    \begin{itemize}
+    \item \textbf{Choix de l'Approche de Scraping} : Sélectionner l'approche de scraping appropriée en fonction de la nature de la source. Pour les pages web statiques, où le contenu est directement disponible dans le HTML, les requêtes HTTP simples avec des bibliothèques comme \verb|requests| et \verb|BeautifulSoup| suffisent. Pour les pages web dynamiques, où le contenu est chargé de manière asynchrone via JavaScript, il peut être nécessaire d'utiliser des outils basés sur les navigateurs, comme \verb|Selenium| ou \verb|Puppeteer|, qui simulent des interactions utilisateur et permettent de récupérer les données générées dynamiquement (aussi utile pour la gestion des cookies).
+    \item \textbf{Écriture du Code} : Développer les scripts ou les programmes de scraping en utilisant les langages de programmation et les bibliothèques adaptées à l'approche choisie.
+    \item \textbf{Test et Débogage} : Tester les scrapers sur des sites web pour vérifier leur efficacité et corriger les erreurs éventuelles.
+    \end{itemize}
+    \item \textbf{Exécution du Scraping} :
+    \begin{itemize}
+        \item \textbf{Lancement des Scrapers} : Exécuter les scripts de scraping pour collecter les données des sites web cibles.
+        \item \textbf{Surveillance} : Surveiller le processus pour s'assurer qu'il fonctionne correctement et qu'aucun problème technique n'est rencontré.
+    \end{itemize}
+    \item \textbf{Post-Processing} :
+    \begin{itemize}
+        \item \textbf{Nettoyage des Données} : Traiter les données extraites pour éliminer les doublons, les erreurs, et les informations inutiles.
+        \item \textbf{Analyse et Visualisation} : Analyser les données collectées et créer des visualisations ou des rapports pour les interpréter et les utiliser.
+    \end{itemize}
+    \item \textbf{Maintenance et Mise à Jour} :
+    \begin{itemize}
+        \item \textbf{Adaptation aux Changements} : Mettre à jour les scrapers en réponse aux modifications des structures des sites web ou aux nouvelles exigences.
+        \item \textbf{Optimisation} : Améliorer les performances des scrapers pour rendre le processus plus rapide et plus efficace.
+    \end{itemize}
+\end{enumerate}
+
+
+\subsection{Gestion des Contre-Mesures et des Limitations}
+
+Lorsque l'on pratique le web scraping, il est essentiel de gérer les contre-mesures mises en place par les sites web pour protéger leurs données. Ces mesures sont conçues pour limiter ou empêcher le scraping, et leur contournement représente souvent une part importante du travail. Voici les principales techniques et considérations pour gérer ces contre-mesures :
+
+\subsubsection{ Techniques pour Éviter le Blocage (Proxies, Rotation d'IP)}
+
+Les sites web mettent en place divers mécanismes pour détecter et bloquer les scrapers. Parmi ces mécanismes, le suivi des adresses IP est l'une des méthodes les plus courantes. Pour éviter le blocage, les scrapers utilisent généralement les techniques suivantes :
+
+\begin{itemize}
+    \item \textbf{Utilisation de Proxies} : Les proxies servent d'intermédiaires entre le scraper et le site web cible. En utilisant des proxies, il est possible de masquer l'adresse IP d'origine et de faire apparaître les requêtes comme venant de différentes sources. Cette technique aide à éviter les blocages basés sur les adresses IP.
+    \item \textbf{Rotation d'IP} : La rotation des adresses IP consiste à utiliser un pool d'adresses IP différentes pour envoyer les requêtes au site web. Cette méthode réduit le risque de blocage, car elle empêche le site cible de détecter un modèle d'accès répétitif provenant d'une seule adresse IP. La gestion efficace de la rotation d'IP requiert une configuration soignée et souvent un service de proxy spécialisé.
+    \item \textbf{Services de Proxy} : Des services de proxy commerciaux tels que \textbf{Bright Data} (anciennement Luminati), \textbf{ScraperAPI}, et \textbf{ProxyMesh} fournissent des solutions robustes pour la gestion des adresses IP et la rotation. Ces services offrent des pools d'IP géographiquement diversifiés et des outils pour gérer les requêtes de manière dynamique.
+\end{itemize}
+
+\subsubsection{Contournement des CAPTCHA et Autres Mesures de Sécurité}
+
+Pour protéger leurs données, certains sites web utilisent des CAPTCHAs et des mesures de sécurité avancées qui nécessitent une interaction humaine ou une validation pour accéder aux informations. En plus des CAPTCHAs, ces mesures peuvent inclure des techniques sophistiquées telles que le fingerprinting et le tracking pour détecter et empêcher les scrapers.
+
+\begin{itemize}
+    \item \textbf{CAPTCHAs} : Les CAPTCHAs (Completely Automated Public Turing test to tell Computers and Humans Apart) sont conçus pour différencier les humains des bots. \textbf{reCAPTCHA}, développé par Google, propose des défis visuels ou des cases à cocher pour vérifier la présence d'un utilisateur humain. Le \textbf{CAPTCHA de Cloudflare} peut inclure des tests de comportement ou des puzzles plus complexes. 
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/recaptcha.png}
+    \caption{Exemple de reCAPTCHA}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+Pour contourner ces CAPTCHAs, les scrapers peuvent utiliser des services spécialisés qui offrent des solutions pour résoudre les défis, mais ces services nécessitent souvent des ajustements en fonction du type de CAPTCHA.
+
+    \item \textbf{Fingerprinting} : Le fingerprinting est une technique de suivi qui collecte des informations uniques sur le navigateur et le système d'exploitation de l'utilisateur pour créer un "empreinte digitale" unique. Cette empreinte permet de suivre et d'identifier les visiteurs même lorsque les adresses IP changent. Les méthodes de fingerprinting incluent la collecte d'informations sur les plugins installés, les paramètres du navigateur, et les caractéristiques du système.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.6\linewidth]{images_pfe/fingerprinting.png}
+    \caption{Fingerprinting du navigateur}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+Pour contourner le fingerprinting, les scrapers peuvent utiliser des outils de gestion des sessions et des navigateurs virtuels qui imitent les caractéristiques d'un utilisateur normal. Les outils comme \textbf{Puppeteer} et \textbf{Selenium} permettent de configurer les paramètres du navigateur pour minimiser les indices uniques qui pourraient être utilisés pour le fingerprinting (\textbf{undetected-selenium} , \textbf{puppeteer-extra-plugin-stealth}). Les extensions et les configurations pour masquer les détails spécifiques du navigateur peuvent également aider à réduire l'efficacité du fingerprinting.
+    \item \textbf{Tracking} : Les sites web utilisent des techniques de tracking pour surveiller les interactions des utilisateurs et détecter des comportements anormaux. Cela peut inclure le suivi des clics, des mouvements de la souris, et des frappes au clavier.
+
+Pour échapper aux techniques de tracking, les scrapers doivent simuler un comportement utilisateur normal. Cela peut inclure l'utilisation de scripts pour imiter les mouvements de la souris, les clics, et les frappes au clavier, afin de faire en sorte que les activités du scraper ressemblent à celles d'un utilisateur humain réel. Les outils de simulation de comportement et les techniques de gestion des sessions peuvent être utilisés pour créer une interaction plus naturelle avec le site web.
+\end{itemize}
+
+\subsubsection{Respect des Politiques de Robots.txt}
+
+Le fichier \verb|robots.txt| est un fichier texte placé à la racine des sites web qui spécifie les règles d'accès pour les robots de recherche et les scrapers. Voici comment gérer cette politique :
+
+\begin{itemize}
+    \item \textbf{Analyse de \texttt{robots.txt}} : Avant de commencer le scraping, il est important de consulter le fichier \verb|robots.txt| du site web pour vérifier les directives relatives au scraping. Ce fichier peut indiquer des sections du site qui sont interdites aux robots, et il est crucial de respecter ces règles pour éviter les conflits et les potentielles actions en justice.
+    \item \textbf{Respect des Directives} : Bien que le respect des directives \verb|robots.txt| ne soit pas toujours une exigence légale, il est considéré comme une bonne pratique éthique. Cela aide à maintenir de bonnes relations avec les propriétaires de sites web et à éviter les sanctions.
+\end{itemize}
+
+Il est important de noter que les informations contenues dans le fichier \verb|robots.txt| peuvent être exploitées pour concevoir des stratégies de scraping plus efficaces, comme nous le détaillerons dans la section de réalisation. Cette utilisation stratégique des directives peut optimiser la collecte de données.
+
+
+\section{Cas d'Utilisation et Applications du Web Scraping}
+
+
+\subsection{Exemples de Cas d'Utilisation dans la Recherche Scientifique}
+
+Le web scraping est particulièrement utile dans la recherche scientifique pour les tâches suivantes :
+
+\begin{itemize}
+    \item \textbf{Collecte de Données de Publications} : Les chercheurs utilisent le web scraping pour extraire des articles scientifiques, des publications et des données bibliographiques à partir de bases de données en ligne, de revues académiques et de dépôts de prépublications. Cela permet de constituer des corpus de données à partir de plusieurs sources, facilitant ainsi les revues systématiques et les méta-analyses.
+    \item \textbf{Suivi des Citations et des Références} : Les outils de scraping peuvent suivre les citations d'articles spécifiques à travers différentes bases de données pour analyser leur impact et leur influence dans le domaine scientifique. Cela aide à identifier les tendances de recherche et à évaluer la pertinence des publications.
+    \item \textbf{Analyse de la Concurrence et des Tendances} : Les institutions de recherche et les entreprises utilisent le scraping pour surveiller les publications concurrentes, les nouvelles tendances et les développements dans des domaines spécifiques. Cela permet de rester informé des dernières avancées et de positionner stratégiquement les travaux de recherche.
+\end{itemize}
+
+
+\subsection{Études de Cas et Scénarios Réels}
+
+\begin{itemize}
+    \item \textbf{Étude de Cas 1 : Analyse des Publications Médicales} : Une équipe de chercheurs a utilisé le web scraping pour extraire des articles médicaux à partir de plusieurs bases de données comme PubMed et Google Scholar. En analysant ces données, ils ont pu identifier les tendances émergentes dans les traitements des maladies rares et ajuster leur propre recherche en conséquence.
+    \item \textbf{Étude de Cas 2 : Surveillance des Prépublications} : Une start-up en biotechnologie a mis en place un scraper pour surveiller les prépublications sur des plateformes comme arXiv et bioRxiv. Cette surveillance constante leur a permis de rester à jour sur les dernières recherches en bioinformatique et d'ajuster rapidement leurs propres projets de recherche en fonction des nouvelles découvertes.
+\end{itemize}
+
+
+\subsection{Futur du Web Scraping et Innovations}
+
+\begin{itemize}
+    \item \textbf{Tendances Émergentes et Avancées Technologiques} : Le web scraping évolue avec l'intégration de technologies avancées telles que le machine learning et l'intelligence artificielle. Les algorithmes de scraping deviennent plus intelligents, capables de gérer des pages web dynamiques et des formats de données variés. Les techniques d'extraction basées sur l'IA permettent une meilleure interprétation des données complexes et non structurées.
+    \item \textbf{Impact de l'IA et du Machine Learning sur le Web Scraping} : L'IA et le machine learning améliorent considérablement les capacités de scraping en permettant une extraction plus précise et plus efficace des données. Les modèles de traitement du langage naturel (NLP) et de reconnaissance d'images peuvent analyser et extraire des informations à partir de contenus textuels et visuels, respectivement. Ces avancées permettent d'automatiser des tâches complexes telles que l'extraction de données de textes scientifiques et la classification automatique des informations.
+\end{itemize}
+
+%%% Local Variables: 
+%%% mode: latex
+%%% TeX-master: "isae-report-template"
+%%% End: 

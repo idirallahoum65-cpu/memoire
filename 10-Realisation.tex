@@ -1,0 +1,207 @@
+\chapter{Réalisation du système}
+
+\newpage
+
+\section{Introduction}
+
+Ce chapitre se consacre à la mise en œuvre du système développé pour la collecte, la gestion, et l'exploitation d'articles scientifiques. Il s'agit d'une étape cruciale du projet, où les concepts et les plans discutés précédemment prennent forme concrète.
+
+Le développement a été réalisé dans un environnement Linux, car ce système d'exploitation est particulièrement adapté aux outils et technologies utilisés pour le projet. Linux offre une flexibilité, une stabilité et une compatibilité accrues avec les outils de développement, les systèmes de gestion de bases de données, et les environnements de virtualisation comme Docker, qui sont essentiels pour la mise en œuvre du système.
+
+Nous commencerons par détailler les différentes étapes de réalisation, en décrivant les approches spécifiques adoptées à chaque phase du projet. Ces étapes incluent la conception des modules de scraping, la configuration des proxies, l'intégration du moteur de recherche, et la gestion de la base de données. Chaque phase sera analysée en termes de défis rencontrés et des solutions innovantes mises en place pour les surmonter.
+
+Le chapitre abordera également les difficultés techniques et les obstacles imprévus qui ont émergé tout au long du développement. Nous explorerons les alternatives qui ont été considérées lorsque des problèmes se sont présentés, ainsi que les critères ayant guidé le choix des solutions finalement retenues.
+
+En parallèle, une attention particulière sera portée aux technologies employées dans la réalisation du système. Nous discuterons en détail des outils et des langages de programmation sélectionnés, des bibliothèques et frameworks utilisés, ainsi que des services tiers intégrés dans le système. Chaque choix technologique sera justifié en fonction des besoins spécifiques du projet, de la performance attendue, et de la facilité d'intégration.
+
+Enfin, ce chapitre offrira une vue d'ensemble complète du processus de réalisation, mettant en lumière non seulement les succès obtenus et les résultats atteints, mais aussi les apprentissages tirés des défis rencontrés. 
+
+\mspace{}
+
+Les sections suivantes expliqueront le processus de développement en détaillant les priorités et l'ordre des étapes. Le développement a suivi un ordre spécifique, en commençant par la mise en place du web scraping, suivi par la gestion des proxies, et enfin le développement du moteur de recherche. Ce choix de priorisation a été guidé par la nécessité d'assurer une collecte efficace des données avant d'intégrer les éléments de gestion et de recherche.
+
+\section{Étapes de Développement des scrapers}
+
+\subsection{Scraper Google Scholar} 
+La première étape du développement a consisté à établir un scraper pour le moteur de recherche d'articles scientifiques Google Scholar. Ce processus a impliqué une analyse approfondie de la structure des pages de résultats pour extraire les liens vers les articles scientifiques.
+
+\subsubsection{Utilisation de Requêtes HTTP Simples} 
+Les pages de résultats de Google Scholar étant statiques, il n'était pas nécessaire d'utiliser des outils comme Selenium ou d'autres webdrivers. Des requêtes HTTP simples ont suffi pour récupérer les liens des articles. Ces scripts ont été écrits en Bash, ce qui a permis de paralléliser plusieurs instances en utilisant différentes adresses IP via Tor, offrant ainsi simplicité et performance.
+
+\subsubsection{Problème des En-têtes de Référence et des Cookies}
+Cependant, la simple extraction des liens ne suffisait pas. Il était nécessaire de visiter les liens récupérés pour accéder aux articles. Cette approche s'est révélée problématique, car de nombreux sites exigent que l'accès se fasse depuis la page de résultats de Google Scholar plutôt que par un lien direct, en raison de la gestion des en-têtes de référence et des cookies.
+
+Pour comprendre et tenter de résoudre ce problème, nous avons utilisé BurpSuite, un outil puissant permettant d'examiner, modifier et rejouer les requêtes HTTP. Cependant, malgré l'analyse approfondie des en-têtes de référence et des cookies, nous n'avons pas pu totalement régler le problème, ce qui nous a conduit à rechercher d'autres solutions.
+
+\subsubsection{Passage à Selenium pour une Gestion Avancée}
+Pour résoudre ce problème, il a été nécessaire de passer à un framework plus avancé capable de simuler le comportement d'un navigateur réel. Nous avons donc opté pour Selenium sur Python, qui permet de gérer les en-têtes de référence, les cookies, et d'émuler l'interaction utilisateur avec la page de manière plus précise. Cette solution a offert la flexibilité requise pour contourner les limitations rencontrées avec les simples requêtes HTTP, tout en améliorant la fiabilité du processus de scraping.
+
+\subsection{Scraper ResearchGate}
+Ensuite, nous avons développé un scraper pour la plateforme ResearchGate, un autre grand réservoir d'articles scientifiques. Ce scraper a été conçu pour lancer une recherche directement sur la plateforme, identifier les articles disponibles en accès libre, et les télécharger automatiquement.
+
+\subsubsection{Gestion des Pages Dynamiques avec Selenium}
+ResearchGate nécessite l'exécution de JavaScript pour son CAPTCHA, Selenium s'est avéré indispensable. Nous avons utilisé le webdriver \texttt{undetected-chromedriver} ainsi que la rotation des User-Agents (UAs) pour contourner au maximum la détection des robots.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=0.8\linewidth]{images_pfe/rs_js.png}
+    \caption{blocage de Research Gate à cause de JavaScript}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+\subsection{Conclusion des Étapes de Développement des Scrapers}
+Grâce à ce processus, nous avons pu automatiser l'extraction des articles scientifiques à partir de deux des plus importantes plateformes académiques : Google Scholar et ResearchGate. Ces deux scrapers ont été préparés pour fonctionner de manière robuste, ce qui a permis d'établir une base solide pour l'intégration d'autres sources d'articles dans notre système à l'avenir.
+
+\section{Étape de Gestion des Proxies}
+
+Après l'expérience avec les proxies de Tor, nous avons décidé de passer à des proxies de meilleure qualité, notamment les proxies mobiles. Cette transition a été motivée par la nécessité d'améliorer la performance et de réduire les taux de blocage lors du scraping. De plus, l'utilisation de nos propres proxies offrait l'avantage d'un contrôle total sur leur configuration et leur disponibilité.
+
+Initialement, nous avons exploré la possibilité d'utiliser des clés 4G avec des cartes SIM comme proxies mobiles. Cependant, cette approche a rencontré des obstacles, notamment l'incompatibilité des anciennes clés 3G (comme celles d'Ooredoo) avec les logiciels propriétaires qui ne fonctionnaient plus. De plus, les nouvelles clés 4G étaient rares sur le marché en raison de la faible demande et de leur coût élevé.
+
+Face à ces difficultés, nous avons opté pour une solution plus accessible : l'utilisation de téléphones mobiles comme proxies. Ces derniers étaient facilement disponibles et fonctionnaient de manière fiable avec les réseaux 4G, ce qui en faisait une option viable pour notre système.
+
+\subsection{Mise en place des proxies mobile}
+
+Durant notre recherche pour trouver une solution afin de mettre en place nos propres proxies mobiles, nous avons découvert Proxidize, une entreprise spécialisée dans les services de proxies. Proxidize avait développé une application mobile open source, \textbf{Proxidize Android Legacy}, qui permet de créer un proxy mobile en utilisant un téléphone avec une carte SIM 4G. Nous avons donc exploré cette possibilité.
+
+\paragraph{Fonctionnement de l'application Proxidize Android Legacy} \\
+
+L'application Proxidize Android Legacy est développée en Kotlin avec une interface minimaliste. Elle permet de créer un proxy sur le téléphone sur lequel elle est installée en se connectant à un serveur (qui peut appartenir à Proxidize ou être personnalisé). Ce serveur redirige les requêtes arrivant sur un certain port, avec un token valide (généré par l'application), vers le téléphone qui sert de proxy. Le téléphone traite ensuite la requête, envoie la réponse via le serveur au client initial. Le serveur, dont l'exécutable est également fourni (codé en Go), est basé sur Squid et Frp Tunneling Server.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/proxidize_server.png}
+    \caption{Diagramme de fonctionnement du proxy de Proxidize Android Legacy}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+
+\paragraph{Exploitation de l'application} \\
+
+Ayant maintenant trouvé une solution pour créer un proxy mobile, nous avons modifié le code source de l'application pour faciliter (dans le cadre de la réalisation) la mise en place et la gestion des proxies connectés au même réseau que le serveur en local via USB. Pour la détection des appareils, leur configuration, la gestion et le suivi automatique de leur état, nous avons conçu un script Bash qui gère tous les états possibles d'un appareil. Les états sont : 
+\begin{itemize}
+    \item \textbf{unset} pour un appareil détecté mais non configuré (application non active) 
+
+\item \textbf{off} lorsque l'application est active et configurée mais non connectée.
+
+\item \textbf{on} quand le proxy est actif.
+
+\item \textbf{busy} quand le proxy est déjà utilisé.
+
+\item \textbf{rotate} lorsqu'une demande de rotation d'adresse IP est en cours (réalisée simplement en passant en mode avion pour déconnecter puis reconnecter la carte SIM).
+\item \textbf{error} pour les états d'erreur ou lorsque le proxy ne répond plus.
+\end{itemize}
+
+
+\paragraph{Gestion dynamique des proxies}\\
+
+Maintenant que nous avons trouvé une solution pour créer les proxies, il est essentiel de gérer leurs informations en temps réel (adresse de connexion, état, etc.). Cela signifie que nous avons besoin d'une base de données efficace, et Redis remplit parfaitement ce rôle. Nous avons donc lancé un conteneur Docker pour Redis, que nous avons utilisé pour stocker et accéder à nos proxies. Nous avons également ajouté un champ temporaire "backoff" sur Redis lorsque le proxy est en train de changer d'adresse IP.
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/redis.png}
+    \caption{Gestion des proxies sur Redis Insight}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+Pour conclure, cette solution nous a permis d'établir un système de proxies mobiles performant et flexible, adapté aux besoins spécifiques de notre projet.
+
+
+\subsection{Remarques}
+
+Nous avons également prévu une interface en Python (\texttt{ProxyManager.py}) qui communique avec Redis pour faciliter l'utilisation des proxies. De plus, nous avons remplacé la bibliothèque Selenium par \textbf{SeleniumBase} car cette dernière est plus développée et permet d'utiliser les proxies avec identifiant de manière plus simple. Elle offre également différentes méthodes pour prévenir la détection et contourner les captchas, notamment ceux de Cloudflare.
+
+Cloudflare a récemment mis à jour son système de captcha (environ le 31 août 2024), ce qui a nécessité de passer à une nouvelle version de SeleniumBase pour rétablir la fonctionnalité de contournement. Cette mise à jour a été publiée deux jours seulement après celle de Cloudflare, ce qui démontre le sérieux et la réactivité du propriétaire du dépôt SeleniumBase, garantissant des résultats de haute qualité.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/rs_captcha.png}
+    \caption{CAPTCHA de Research Gate}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+\section{Étape de Gestion des Articles et Moteur de Recherche}
+
+\subsection{Stockage des Articles} 
+Maintenant que nos scrapers et proxies sont prêts à extraire les articles, il est nécessaire de stocker ces articles de manière efficace. Concernant les fichiers PDF téléchargés, nous avons décidé de ne pas les insérer directement dans la base de données, mais de simplement conserver les liens vers ces fichiers.
+
+\subsection{Utilisation d'ElasticSearch pour le Stockage et la Recherche}
+ElasticSearch s'est avéré être la solution idéale pour répondre à nos besoins en matière de stockage et de recherche des articles. Nous pouvons traiter nos articles en extrayant des métadonnées essentielles telles que le titre, le nombre de pages, la source, etc., et insérer ces informations de manière efficace et rapide.
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/kibana_articles.png}
+    \caption{Articles sur Elastic Search avec l'interface de Kibana}
+    \label{fig:enter-label}
+\end{figure}
+\subsubsection{Gestion des Doublons} 
+Pour éviter les doublons, nous conservons toujours le hash et la taille d'un article. Une interface, basée sur la bibliothèque ElasticSearch en Python, a été conçue pour gérer les communications avec ElasticSearch, sous le nom de \textbf{ArticleIndexer.py}.
+
+\subsection{Fonctionnalités de Recherche Avancée} 
+ElasticSearch est particulièrement utile pour effectuer des recherches sur le contenu des articles, les auteurs, les mots-clés, etc., grâce à son puissant moteur de recherche. Cependant, une interface utilisateur est nécessaire pour rendre ces recherches accessibles.
+
+\subsubsection{Utilisation de React et Search UI} 
+À cette fin, nous avons utilisé la bibliothèque React de Search UI, qui facilite la communication avec ElasticSearch, simplifiant ainsi l'intégration d'un front-end.
+\newpage
+\subsection{App Search : Moteur de Recherche Personnalisé} 
+Pour éviter de coder entièrement un front-end et par souci de temps, nous avons opté pour \textbf{App Search}. Cette solution simplifie la création d'un moteur de recherche personnalisable et offre des fonctionnalités analytiques ainsi qu'une API pour accéder aux statistiques.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/search_page.png}
+    \caption{Page de recherche}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+\subsubsection{Automatisation du Scraping} 
+Grâce à l'API des statistiques d'App Search, nous avons conçu un script bash nommé \textbf{ScraperHandler.sh}. Ce script permet d'automatiser le scraping des recherches les plus fréquentes et celles qui n'ont pas donné de résultats. Cela garantit une veille efficace et assure que les articles manquants soient ajoutés.
+
+\subsection{Mise en Place d'ElasticSearch via Docker} 
+La mise en place du stack ElasticSearch s'est faite via Docker. Nous avons un conteneur ElasticSearch qui communique avec Kibana, et un conteneur Enterprise Search a été ajouté pour utiliser les fonctionnalités d'App Search.
+
+\subsubsection{Défis liés à la Version 8 d'ElasticSearch}
+Il est important de noter que la mise en place de ce système a été assez complexe, en particulier en raison du passage à ElasticSearch 8 (version utilisée 8.15.0) et des mises à jour de sécurité introduites dans cette version.
+
+\section{Résultats et Performances}
+
+Après la mise en œuvre complète de notre système de scraping et de recherche, nous avons pu obtenir des résultats significatifs. Notre infrastructure nous a permis de scraper un large volume d'articles scientifiques provenant de diverses plateformes telles que Google Scholar et ResearchGate. Ces articles ont été stockés efficacement avec leurs métadonnées dans notre base de données, tandis que les fichiers PDF ont été conservés sous forme de liens pour une gestion optimisée du stockage.
+
+Le moteur de recherche basé sur ElasticSearch a démontré de solides performances en termes de vitesse et de pertinence des résultats. Grâce à App Search, nous avons pu offrir aux utilisateurs une interface conviviale leur permettant de rechercher des articles en fonction de différents critères tels que le titre, les auteurs, les mots-clés, et le contenu complet des articles.
+
+De plus, notre système est modulaire, extensible et facile à personnaliser. Cela signifie qu'il est capable de s'adapter à de nouvelles sources d'articles et à d'autres formats de données avec des ajustements mineurs. L'ajout de nouvelles fonctionnalités, telles que l'amélioration des capacités de recherche ou l'intégration de nouvelles plateformes, peut être réalisé sans refonte majeure de l'infrastructure existante.
+
+En conclusion, nous avons atteint nos objectifs de développement avec un système de scraping et de recherche robuste, modulaire, et performant, prêt à être étendu selon les futurs besoins.
+
+\begin{figure}[hbt!]
+    \centering
+    \includegraphics[width=1\linewidth]{images_pfe/pfe_global_architecture.png}
+    \caption{Architecture globale de la réalisation}
+    \label{fig:enter-label}
+\end{figure}
+\FloatBarrier
+
+\section{Justification des Choix Technologiques}
+
+Dans cette section, nous allons examiner en détail les choix technologiques effectués au cours du développement du système, en mettant en lumière les raisons derrière la sélection des outils et des technologies utilisés. Chaque choix a été fait en fonction des besoins spécifiques du projet, des exigences de performance, et des considérations pratiques rencontrées durant le développement.
+
+\paragraph{Redis}\\
+Redis a été choisi pour la gestion dynamique des proxies en raison de sa capacité à offrir une performance élevée dans le stockage et l'accès aux données en temps réel. Sa structure de données en mémoire permet une gestion rapide des informations critiques, telles que les adresses IP des proxies, leur état actuel, et les opérations de backoff. La nature clé-valeur de Redis se prête parfaitement à cette tâche, facilitant la gestion des différents états des proxies et leur mise à jour rapide.
+
+\paragraph{ElasticSearch}\\
+ElasticSearch a été sélectionné pour le stockage et la recherche des articles en raison de son puissant moteur de recherche, capable de traiter de grandes quantités de données tout en offrant des performances de recherche rapides. Sa capacité à indexer et rechercher du texte, ainsi que sa flexibilité pour gérer des métadonnées complexes, en fait un choix idéal pour le projet. La fonctionnalité d'ElasticSearch permet d'effectuer des recherches avancées sur le contenu des articles, les auteurs, et les mots-clés, tout en assurant une gestion efficace des doublons.
+
+\paragraph{React}\ Le choix de React a été motivé par la nécessité de créer une interface utilisateur dynamique et performante, tout en facilitant l'intégration avec ElasticSearch. Grâce à la bibliothèque \textit{Search UI} de React, l'intégration du moteur de recherche avec ElasticSearch a été grandement simplifiée. Cette bibliothèque fournit des composants prêts à l'emploi pour construire rapidement une interface de recherche efficace, avec des fonctionnalités comme le filtrage, la pagination et l'autocomplétion, tout en réduisant le temps de développement.
+
+\paragraph{Python}\\
+Le choix de Python comme langage principal pour le développement des scrapers et des interfaces avec ElasticSearch a été motivé par sa richesse en bibliothèques spécialisées et sa simplicité d'utilisation. Python est largement utilisé pour le web scraping grâce à ses bibliothèques comme BeautifulSoup et Selenium, et il permet une intégration fluide avec ElasticSearch via les bibliothèques ElasticSearch-Py. De plus, Python est bien supporté pour le développement rapide et prototypage, ce qui a facilité l'adaptation du système aux besoins du projet.
+
+\paragraph{Bash}\\
+Bash a été utilisé principalement pour le script de gestion des proxies et l'exécution parallèle des requêtes. Sa capacité à gérer des processus en arrière-plan, ainsi que sa compatibilité avec des outils comme Tor, a été cruciale pour la mise en place des scrapers et la gestion des proxies de manière efficace. La simplicité des scripts Bash permet également une automatisation facile des tâches répétitives et une gestion des différents états des proxies.
+
+\paragraph{SeleniumBase}\\
+SeleniumBase a été adopté pour ses fonctionnalités avancées qui simplifient le processus de scraping sur des sites web dynamiques. Sa capacité à gérer les interactions complexes avec les pages web, y compris les captchas et les cookies, en fait un outil précieux pour contourner les mécanismes de détection. La version mise à jour récemment de SeleniumBase a permis de répondre rapidement aux modifications apportées par Cloudflare, assurant ainsi la continuité et la fiabilité du processus de scraping.
+
+\paragraph{Docker}\ Docker a été choisi pour la gestion de l'infrastructure du projet en raison de sa capacité à encapsuler les services dans des conteneurs isolés et reproductibles. Cette approche a facilité la mise en place et la configuration d'ElasticSearch, Redis, et d'autres services utilisés dans le système. Grâce à Docker, nous avons pu déployer ElasticSearch avec Kibana et App Search dans un environnement contrôlé, garantissant une installation rapide et sans conflit. L'utilisation de Docker a également simplifié la gestion des versions et la portabilité du système, permettant une réutilisation aisée des configurations dans différents environnements de développement et de production.
+
+De plus, bien que Docker convienne parfaitement à la taille actuelle de notre système, il peut être remplacé par Kubernetes à plus grande échelle. Kubernetes offre une gestion plus avancée des conteneurs, permettant une orchestration automatique des déploiements, une mise à l'échelle horizontale et une tolérance aux pannes accrue. En passant à Kubernetes, notre système pourrait gérer une charge de travail plus importante, avec une meilleure distribution des ressources et une résilience accrue dans un environnement de production à grande échelle.
+
+En conclusion, chaque technologie a été choisie pour répondre spécifiquement aux besoins du projet, en tenant compte des défis techniques rencontrés et des objectifs à atteindre. Ces choix ont permis de construire un système robuste, performant et adaptable aux exigences du web scraping et de la gestion de données scientifiques.
+
+
+
